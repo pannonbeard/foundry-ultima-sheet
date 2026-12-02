@@ -1,5 +1,4 @@
 import { CompendiumIndex } from "../../../systems/projectfu/module/ui/compendium/compendium-index.mjs";
-import FoundryUtils from "../../../systems/projectfu/module/helpers/foundry-utils.mjs";
 
 const PICKER_TEMPLATE = "modules/fabula-mobile-sheet/templates/picker.hbs";
 
@@ -10,15 +9,16 @@ function itemKey(item) {
 function classNames(actor) {
   const names = new Map();
   for (const item of actor.itemTypes.class ?? []) {
-    names.set(itemKey(item), item.name);
+    names.set(game.projectfu.util.slugify(itemKey(item)), item.name);
     names.set(game.projectfu.util.slugify(item.name), item.name);
   }
   return names;
 }
 
 function matchingClasses(item, classes) {
-  const requirements = CompendiumIndex.getClassRequirements(item);
-  return [...new Set(requirements.map((id) => classes.get(id)).filter(Boolean))];
+  const references = item.system?.class?.value?.split(",") ?? [];
+  const names = references.map((name) => classes.get(game.projectfu.util.slugify(name)));
+  return [...new Set(names.filter(Boolean))];
 }
 
 function isAvailable(item, actor, type, classes) {
@@ -72,7 +72,8 @@ function attachSearch(_event, dialog) {
 
 export async function chooseClassItem(actor, type) {
   const classes = classNames(actor);
-  const choices = await getChoices(actor, type, classes);
+  const needsClass = type === "skill" && !classes.size;
+  const choices = needsClass ? [] : await getChoices(actor, type, classes);
   const localize = (key) => game.i18n.localize(`FUMobile.${key}`);
   const buttons = [
     { action: "custom", label: localize("CreateCustom") },
@@ -97,7 +98,7 @@ export async function chooseClassItem(actor, type) {
     render: attachSearch,
     content: await foundry.applications.handlebars.renderTemplate(PICKER_TEMPLATE, {
       choices,
-      emptyMessage: localize(type === "skill" && !classes.size ? "AddClassFirst" : "NoChoices"),
+      emptyMessage: localize(needsClass ? "AddClassFirst" : "NoChoices"),
     }),
   });
 }
@@ -108,5 +109,5 @@ export async function addClassItem(actor, type, uuid) {
     ui.notifications.warn("FUMobile.Unavailable", { localize: true });
     return;
   }
-  await FoundryUtils.addItemToActor(actor, item);
+  await actor.createEmbeddedDocuments("Item", [item.toObject()]);
 }

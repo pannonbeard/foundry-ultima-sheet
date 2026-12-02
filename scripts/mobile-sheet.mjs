@@ -35,6 +35,7 @@ class FabulaMobileSheet extends FUStandardActorSheet {
     classes: [MODULE_ID],
     position: { width: 740, height: 820 },
     actions: {
+      createItem: FabulaMobileSheet.#createItem,
       mobileAdjustResource: FabulaMobileSheet.#adjustResource,
       mobileFullRest: FabulaMobileSheet.#fullRest,
     },
@@ -119,15 +120,18 @@ class FabulaMobileSheet extends FUStandardActorSheet {
     return result;
   }
 
-  async _onCreateItem(event, target) {
+  static async #createItem(event, target) {
+    if (!this.isEditable) return;
+    // Older ProjectFU versions define the native action directly on the standard sheet.
+    const nativeHandler = FUStandardActorSheet.DEFAULT_OPTIONS.actions.createItem ?? this._onCreateItem;
     const { type } = target.dataset;
-    if (type !== "class" && type !== "skill") return super._onCreateItem(event, target);
-    if (!this.isEditable || this.#pickerOpen) return;
+    if (type !== "class" && type !== "skill") return nativeHandler.call(this, event, target);
+    if (this.#pickerOpen) return;
     this.#pickerOpen = true;
     try {
       const choice = await chooseClassItem(this.actor, type);
       if (!this.isEditable || !choice || choice === "cancel") return;
-      if (choice === "custom") return await super._onCreateItem(event, target);
+      if (choice === "custom") return await nativeHandler.call(this, event, target);
       await addClassItem(this.actor, type, choice);
     } catch (error) {
       console.error(MODULE_ID, error);
