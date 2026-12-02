@@ -1,0 +1,27 @@
+{
+  "id": "fabula-mobile-sheet",
+  "title": "Fabula Ultima Mobile Character Sheet",
+  "description": "An alternate, touch-first player character sheet for the ProjectFU system.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "13",
+    "maximum": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "projectfu",
+        "type": "system",
+        "compatibility": {
+          "minimum": "4.16.3",
+          "maximum": "5.0.0"
+        }
+      }
+    ]
+  },
+  "esmodules": ["scripts/mobile-sheet.mjs"],
+  "styles": ["styles/mobile-sheet.css"],
+  "languages": [
+    {"lang": "en", "name": "English", "path": "lang/en.json"}
+  ]
+}

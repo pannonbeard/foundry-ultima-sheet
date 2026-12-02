@@ -1,0 +1,701 @@
+.fabula-mobile-sheet {
+  --fu-mobile-ink: #282037;
+  --fu-mobile-muted: #62536e;
+  --fu-mobile-paper: #fbf7ef;
+  --fu-mobile-card: #fffdf8;
+  --fu-mobile-line: #dcd0e2;
+  --fu-mobile-accent: #643ea0;
+  --fu-mobile-tint: #eee5f9;
+  --fu-mobile-dark: #20162c;
+  --pfu-color-app-control-content: var(--fu-mobile-ink);
+  --pfu-color-app-control-fill: var(--fu-mobile-tint);
+  --pfu-color-app-control-border: var(--fu-mobile-line);
+  --pfu-color-app-control-shadow: #c9b4d7;
+  --pfu-color-app-item-header-content: var(--fu-mobile-ink);
+  --pfu-color-app-item-header-fill: var(--fu-mobile-tint);
+  --pfu-color-app-item-header-shadow: var(--fu-mobile-line);
+}
+
+.fabula-mobile-sheet.application.projectfu.backgroundstyle > .window-header {
+  background: var(--fu-mobile-dark);
+  color: #fff9f0;
+  flex-shrink: 0;
+}
+
+.fabula-mobile-sheet.application.projectfu.backgroundstyle > .window-header .window-title {
+  color: inherit;
+}
+
+.fabula-mobile-sheet.projectfu > .window-content {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 10px;
+  container-type: inline-size;
+  min-height: 0;
+  padding: 0 14px 14px;
+  background: var(--fu-mobile-paper);
+  color: var(--fu-mobile-ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.fabula-mobile-sheet.projectfu.actor .window-content > .tab.active {
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow-y: visible;
+}
+
+.fabula-mobile-sheet .window-content:has(> .tab.active:not([data-tab="stats"])) > .fu-mobile-header {
+  display: none;
+}
+
+.fabula-mobile-sheet .fu-mobile-header,
+.fabula-mobile-sheet .fu-mobile-nav {
+  font: 500 14px/1.35 system-ui, sans-serif;
+}
+
+.fabula-mobile-sheet .fu-mobile-nav {
+  display: flex;
+  flex: 0 0 auto;
+  order: -1;
+  position: sticky;
+  z-index: 12;
+  top: 0;
+  gap: 4px;
+  min-height: 52px;
+  margin-inline: -14px;
+  padding: 4px 14px;
+  border-bottom: 1px solid var(--fu-mobile-line);
+  background: var(--fu-mobile-paper);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #a991c3 transparent;
+  overscroll-behavior-x: contain;
+}
+
+.fabula-mobile-sheet .fu-mobile-nav button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font-weight: 650;
+}
+
+.fabula-mobile-sheet .fu-mobile-nav button.active {
+  border-color: var(--fu-mobile-accent);
+  background: var(--fu-mobile-tint);
+  color: #4a287f;
+}
+
+.fabula-mobile-sheet .fu-mobile-nav button:not(.active) {
+  border-color: transparent;
+  background: transparent;
+}
+
+.fabula-mobile-sheet .fu-mobile-header {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fabula-mobile-sheet .fu-mobile-hero {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #594467;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 100% 0%, #513267, transparent 65%), #2b203a;
+  color: #fff9ef;
+}
+
+.fabula-mobile-sheet .fu-mobile-portrait {
+  flex: 0 0 62px;
+  width: 62px;
+  height: 62px;
+  padding: 0;
+  border: 1px solid #c39dde;
+  border-radius: 10px;
+  background: #433353;
+  overflow: hidden;
+}
+
+.fabula-mobile-sheet .fu-mobile-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fabula-mobile-sheet .fu-mobile-identity {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fabula-mobile-sheet .fu-mobile-hero .fu-mobile-name:is(div, input[type="text"]) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  font: 600 clamp(24px, 5.8cqi, 36px)/1.12 Georgia, serif;
+  overflow-wrap: anywhere;
+}
+
+.fabula-mobile-sheet .fu-mobile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  color: #e6d5ed;
+  overflow-wrap: anywhere;
+}
+
+.fabula-mobile-sheet .fu-mobile-meta span:first-child {
+  padding: 2px 8px;
+  border: 1px solid #9f7ebb;
+  border-radius: 5px;
+  color: #fff9ef;
+  font-weight: 650;
+}
+
+.fabula-mobile-sheet .fu-mobile-resources,
+.fabula-mobile-sheet .fu-mobile-attributes,
+.fabula-mobile-sheet .fu-mobile-defenses {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.fabula-mobile-sheet .fu-mobile-resource,
+.fabula-mobile-sheet .fu-mobile-die,
+.fabula-mobile-sheet .fu-mobile-defenses > div {
+  min-width: 0;
+  border: 1px solid var(--fu-mobile-line);
+  border-radius: 8px;
+  background: var(--fu-mobile-card);
+}
+
+.fabula-mobile-sheet .fu-mobile-resource {
+  display: grid;
+  grid-template-rows: 30px auto 4px;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  --fu-mobile-resource-color: #ac3c62;
+}
+
+.fabula-mobile-sheet .fu-mobile-resource[data-resource="mp"] { --fu-mobile-resource-color: #375f9d; }
+.fabula-mobile-sheet .fu-mobile-resource[data-resource="ip"] { --fu-mobile-resource-color: #287760; }
+.fabula-mobile-sheet .fu-mobile-resource[data-resource="fp"] { --fu-mobile-resource-color: #6b489b; }
+
+.fabula-mobile-sheet .fu-mobile-resource-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-inline-start: 4px;
+  color: var(--fu-mobile-resource-color);
+  font-weight: 750;
+}
+
+.fabula-mobile-sheet .fu-mobile-crisis {
+  color: #962346;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.fabula-mobile-sheet .fu-mobile-resource-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fabula-mobile-sheet .fu-mobile-amount {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 3px;
+  min-width: 0;
+  color: var(--fu-mobile-ink);
+  font: 730 18px/1.15 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.fabula-mobile-sheet .fu-mobile-amount span {
+  white-space: nowrap;
+  color: var(--fu-mobile-muted);
+  font: 560 12px/1.15 system-ui, sans-serif;
+}
+
+.fabula-mobile-sheet .fu-mobile-amount input[type="number"] {
+  flex: 1 1 36px;
+  width: 100%;
+  min-width: 0;
+  max-width: 60px;
+  height: 44px;
+  padding: 0 1px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  appearance: textfield;
+  text-align: center;
+  font: inherit;
+}
+
+.fabula-mobile-sheet .fu-mobile-amount input::-webkit-inner-spin-button,
+.fabula-mobile-sheet .fu-mobile-amount input::-webkit-outer-spin-button { appearance: none; }
+
+.fabula-mobile-sheet .fu-mobile-track {
+  height: 4px;
+  border-radius: 6px;
+  background: #eae1ec;
+  overflow: hidden;
+}
+
+.fabula-mobile-sheet .fu-mobile-track span {
+  display: block;
+  height: 100%;
+  background: var(--fu-mobile-resource-color);
+}
+
+.fabula-mobile-sheet .fu-mobile-die {
+  display: grid;
+  place-items: center;
+  gap: 3px;
+  padding: 5px;
+  color: var(--fu-mobile-muted);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.fabula-mobile-sheet .fu-mobile-die strong {
+  color: var(--fu-mobile-ink);
+  font: 700 22px/1 Georgia, serif;
+}
+
+.fabula-mobile-sheet .fu-mobile-defenses {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fabula-mobile-sheet .fu-mobile-defenses > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 6px;
+  min-height: 34px;
+  padding: 3px;
+  color: var(--fu-mobile-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.fabula-mobile-sheet .fu-mobile-defenses strong {
+  color: var(--fu-mobile-ink);
+  font-size: 15px;
+}
+
+.fabula-mobile-sheet .fu-mobile-header button:not(.fu-mobile-portrait),
+.fabula-mobile-sheet .fu-mobile-nav button {
+  min-height: 44px;
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--fu-mobile-line);
+  border-radius: 7px;
+  background: var(--fu-mobile-card);
+  color: var(--fu-mobile-ink);
+  text-shadow: none;
+  line-height: 1.2;
+  text-wrap: wrap;
+}
+
+.fabula-mobile-sheet .fu-mobile-header button:not(.fu-mobile-portrait):hover:not(:disabled),
+.fabula-mobile-sheet .fu-mobile-nav button:hover {
+  border-color: #9d7abc;
+  background: var(--fu-mobile-tint);
+  color: #4a287f;
+}
+
+.fabula-mobile-sheet .fu-mobile-header button:focus-visible,
+.fabula-mobile-sheet .fu-mobile-header input:focus-visible,
+.fabula-mobile-sheet .fu-mobile-header select:focus-visible,
+.fabula-mobile-sheet .fu-mobile-header summary:focus-visible,
+.fabula-mobile-sheet .fu-mobile-nav button:focus-visible {
+  outline: 2px solid #9b68d5;
+  outline-offset: -2px;
+}
+
+.fabula-mobile-sheet .fu-mobile-resource-value button:not(.fu-mobile-portrait) {
+  flex: 0 0 36px;
+  width: 36px;
+  padding: 0;
+  background: var(--fu-mobile-paper);
+  font-size: 19px;
+}
+
+.fabula-mobile-sheet .fu-mobile-resource-head .fu-mobile-spend:not(.fu-mobile-portrait) {
+  min-width: 44px;
+  min-height: 40px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--fu-mobile-accent);
+}
+
+.fabula-mobile-sheet .fu-mobile-header :is(select, .fu-mobile-edit-fields input) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--fu-mobile-line);
+  background: #f6eff9;
+  color: var(--fu-mobile-ink);
+  font-size: 16px;
+}
+
+.fabula-mobile-sheet .fu-mobile-rolls,
+.fabula-mobile-sheet .fu-mobile-actions,
+.fabula-mobile-sheet .fu-mobile-statuses,
+.fabula-mobile-sheet .fu-mobile-affinities,
+.fabula-mobile-sheet .fu-mobile-edit-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.fabula-mobile-sheet .fu-mobile-header button.fu-mobile-primary:not(.fu-mobile-portrait) {
+  border-color: var(--fu-mobile-accent);
+  background: var(--fu-mobile-accent);
+  color: white;
+  font-weight: 700;
+}
+
+.fabula-mobile-sheet .fu-mobile-panel {
+  padding: 0 8px;
+  border: 1px solid var(--fu-mobile-line);
+  border-radius: 8px;
+  background: var(--fu-mobile-card);
+}
+
+.fabula-mobile-sheet .fu-mobile-panel[open] {
+  padding-bottom: 8px;
+}
+
+.fabula-mobile-sheet .fu-mobile-panel summary {
+  min-height: 44px;
+  padding: 12px 2px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.fabula-mobile-sheet .fu-mobile-panel summary span {
+  margin-inline-start: 5px;
+  color: var(--fu-mobile-muted);
+  font-size: 12px;
+}
+
+.fabula-mobile-sheet .fu-mobile-statuses button img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.fabula-mobile-sheet .fu-mobile-statuses button[aria-pressed="true"]:not(.fu-mobile-portrait) {
+  border-color: #8a569d;
+  background: var(--fu-mobile-tint);
+  color: #462360;
+  font-weight: 750;
+  opacity: 1;
+}
+
+.fabula-mobile-sheet .fu-mobile-statuses button.fu-mobile-immune {
+  border-style: dashed;
+}
+
+.fabula-mobile-sheet .fu-mobile-affinities,
+.fabula-mobile-sheet .fu-mobile-edit-fields {
+  margin-block: 8px;
+}
+
+.fabula-mobile-sheet .fu-mobile-help {
+  margin: 7px 0;
+  color: var(--fu-mobile-muted);
+  font-size: 12px;
+}
+
+.fabula-mobile-sheet .fu-mobile-edit-fields label {
+  display: grid;
+  gap: 4px;
+}
+
+.fabula-mobile-sheet .window-content > .tab :is(.desc, .section-container),
+.fabula-mobile-sheet .window-content > .tab.desc {
+  background: var(--fu-mobile-card);
+  color: var(--fu-mobile-ink);
+  border-color: var(--fu-mobile-line);
+}
+
+.fabula-mobile-sheet .window-content > .tab :is(.fu-table__row-container, .fu-table__row-caption) {
+  color: var(--fu-mobile-ink);
+}
+
+.fabula-mobile-sheet .window-content > .tab .items-main {
+  border-radius: 6px;
+  text-shadow: none;
+  font-size: 16px;
+}
+
+.fabula-mobile-sheet .window-content > .tab .fu-table__header-cell {
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.fabula-mobile-sheet .window-content > .tab .header-item-controls a,
+.fabula-mobile-sheet .window-content > .tab .action-container .action-style {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fu-mobile-picker {
+  max-width: calc(100vw - 16px);
+}
+
+.fu-mobile-picker .window-content {
+  min-height: 0;
+}
+
+.fu-mobile-picker .fu-mobile-picker-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.fu-mobile-picker .fu-mobile-picker-search input {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  font-size: 16px;
+}
+
+.fu-mobile-picker .fu-mobile-picker-list {
+  display: grid;
+  gap: 4px;
+  max-height: min(48dvh, 400px);
+  margin: 0;
+  padding: 0 4px 0 0;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.fu-mobile-picker [data-mobile-choice]:not([hidden]) {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  gap: 8px;
+  padding: 5px;
+  border: 1px solid var(--color-border, #8d7f96);
+  border-radius: 6px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.fu-mobile-picker [data-mobile-choice]:has(input:checked) {
+  outline: 2px solid #a477dc;
+  outline-offset: -2px;
+}
+
+.fu-mobile-picker [data-mobile-choice] img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.fu-mobile-picker [data-mobile-choice] small {
+  display: block;
+  margin-top: 2px;
+}
+
+.fu-mobile-picker .dialog-buttons {
+  flex-wrap: wrap;
+}
+
+.fu-mobile-picker .dialog-buttons button {
+  flex: 1 0 auto;
+  min-height: 44px;
+}
+
+@container (max-width: 620px) {
+  .fabula-mobile-sheet .fu-mobile-resources {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fabula-mobile-sheet .fu-mobile-resource-value button:not(.fu-mobile-portrait) {
+    flex-basis: 44px;
+    width: 44px;
+  }
+
+  .fabula-mobile-sheet.projectfu.sheet.character .window-content > .tab[data-tab="stats"].active .body-section,
+  .fabula-mobile-sheet .window-content > .tab :is(.traits-container, .fu-form.grid-2col) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fabula-mobile-sheet.projectfu.sheet.character .window-content > .tab[data-tab="stats"].active .body-section > :is(aside.sidebar, main),
+  .fabula-mobile-sheet .window-content > .tab :is(section, fieldset) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .fabula-mobile-sheet.projectfu.sheet.character .window-content > .tab[data-tab="stats"].active {
+    height: auto;
+  }
+
+  .fabula-mobile-sheet.projectfu.sheet.character .window-content > .tab[data-tab="stats"].active .body-section > :is(aside.sidebar, main) {
+    overflow-y: visible;
+  }
+
+  .fabula-mobile-sheet .window-content > .tab .header-fields.grid-5col {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fabula-mobile-sheet .window-content > .tab .items-main-header {
+    flex-wrap: wrap;
+    gap: 4px;
+    height: auto;
+  }
+
+  .fabula-mobile-sheet .window-content > .tab .items-main {
+    min-width: 0;
+    min-height: 32px;
+  }
+
+  .fabula-mobile-sheet .window-content > .tab .fu-table {
+    display: block;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .fabula-mobile-sheet .window-content > .tab .fu-table__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    position: static;
+  }
+
+  .fabula-mobile-sheet .window-content > .tab .fu-table__header-cell:not([data-column="name"], [data-column="controls"]) {
+    display: none;
+  }
+
+  .fabula-mobile-sheet .window-content > .tab .fu-table__row-container:not(.hidden) {
+    display: block;
+    margin-block: 6px;
+    border: 1px solid var(--fu-mobile-line);
+    padding: 6px;
+  }
+
+  .fabula-mobile-sheet .window-content > .tab .fu-table__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+
+  .fabula-mobile-sheet .window-content > .tab .fu-table__cell {
+    min-width: 0;
+    max-width: 100%;
+    overflow: visible;
+    overflow-wrap: anywhere;
+  }
+
+  .fabula-mobile-sheet .window-content > .tab .fu-table__cell[data-column="name"] {
+    flex: 1 0 100%;
+  }
+
+  .fabula-mobile-sheet .window-content > .tab .fu-table__cell[data-column="controls"] {
+    flex: 1 0 100%;
+  }
+
+  .fabula-mobile-sheet .window-content > .tab .fu-table__cell[data-mobile-label]::before {
+    display: block;
+    content: attr(data-mobile-label);
+    color: var(--fu-mobile-muted);
+    font: 650 11px/1.2 system-ui, sans-serif;
+  }
+
+  .fabula-mobile-sheet .window-content > .tab .cell-item-name {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .fabula-mobile-sheet .window-content > .tab .cell-item-name__name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .fabula-mobile-sheet .window-content > .tab .cell-item-name__main a:has(img) {
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .fabula-mobile-sheet .window-content > .tab .cell-item-controls {
+    flex-wrap: wrap;
+    justify-content: start;
+  }
+
+  .fabula-mobile-sheet .window-content > .tab .cell-item-controls a {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .fabula-mobile-sheet .window-content > .tab .fu-table__row-expand,
+  .fabula-mobile-sheet .window-content > .tab .fu-table__row-expand-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .fabula-mobile-sheet.application:not(.minimized) {
+    position: fixed !important;
+    inset: env(safe-area-inset-top) env(safe-area-inset-right) auto env(safe-area-inset-left) !important;
+    width: auto !important;
+    height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    max-width: none !important;
+    max-height: none !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .fabula-mobile-sheet.application .window-resize-handle {
+    display: none;
+  }
+
+  .fabula-mobile-sheet.application > .window-header {
+    min-height: 44px;
+  }
+
+  .fabula-mobile-sheet.application > .window-header button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

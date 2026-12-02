@@ -1,0 +1,163 @@
+<header class="fu-mobile-header">
+  <div class="fu-mobile-hero">
+    {{#if mobileCanEdit}}
+      <button class="fu-mobile-portrait" type="button" data-action="editImage" data-edit="img"
+              aria-label="{{localize 'FUMobile.EditPortrait'}}">
+        <img class="profile-img" src="{{actor.img}}" alt="">
+      </button>
+    {{else}}
+      <div class="fu-mobile-portrait"><img class="profile-img" src="{{actor.img}}" alt=""></div>
+    {{/if}}
+    <div class="fu-mobile-identity">
+      {{#if mobileCanEdit}}
+        <input type="text" class="fu-mobile-name" name="name" value="{{actor.name}}"
+               aria-label="{{localize 'FUMobile.CharacterName'}}" autocomplete="off">
+      {{else}}
+        <div class="fu-mobile-name">{{actor.name}}</div>
+      {{/if}}
+      <div class="fu-mobile-meta">
+        <span>{{localize 'FU.Level'}} {{system.level.value}}</span>
+        {{#if system.resources.pronouns.name}}<span>{{system.resources.pronouns.name}}</span>{{/if}}
+      </div>
+    </div>
+  </div>
+
+  <div class="fu-mobile-resources" aria-label="{{localize 'FU.ResourcePoints'}}">
+    {{#each mobileResources as |resource|}}
+      <div class="fu-mobile-resource" data-resource="{{resource.key}}">
+        <div class="fu-mobile-resource-head">
+          <span title="{{localize resource.label}}"><i class="fa-solid {{resource.icon}}" aria-hidden="true"></i> {{localize resource.abbr}}</span>
+          {{#if resource.crisis}}<strong class="fu-mobile-crisis">{{localize 'FU.Crisis'}}</strong>{{/if}}
+          {{#if (and resource.isFabula @root.mobileCanEdit)}}
+            <button type="button" class="fu-mobile-spend" data-action="spendMetaCurrency"
+                    aria-label="{{localize 'FUMobile.SpendFabula'}}" title="{{localize 'FUMobile.SpendFabula'}}">
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </button>
+          {{/if}}
+        </div>
+        <div class="fu-mobile-resource-value">
+          {{#if resource.canEdit}}
+            <button type="button" data-action="mobileAdjustResource" data-resource="{{resource.key}}" data-step="-1"
+                    aria-label="{{resource.decreaseLabel}}">−</button>
+          {{/if}}
+          <div class="fu-mobile-amount">
+            {{#if resource.canEdit}}
+              <input type="number" min="0" inputmode="numeric" name="system.resources.{{resource.key}}.value"
+                     value="{{resource.value}}" aria-label="{{localize resource.label}}">
+            {{else}}
+              <strong>{{resource.value}}</strong>
+            {{/if}}
+            {{#if resource.hasMax}}<span>/ {{resource.max}}</span>{{/if}}
+          </div>
+          {{#if resource.canEdit}}
+            <button type="button" data-action="mobileAdjustResource" data-resource="{{resource.key}}" data-step="1"
+                    aria-label="{{resource.increaseLabel}}">+</button>
+          {{/if}}
+        </div>
+        {{#if resource.hasMax}}
+          <div class="fu-mobile-track" aria-hidden="true"><span style="width: {{resource.fill}}%"></span></div>
+        {{/if}}
+      </div>
+    {{/each}}
+  </div>
+
+  <div class="fu-mobile-attributes" aria-label="{{localize 'FU.Attributes'}}">
+    {{#each system.attributes as |attribute key|}}
+      <div class="fu-mobile-die">
+        <span title="{{attribute.label}}">{{attribute.abbr}}</span>
+        <strong>d{{attribute.current}}</strong>
+        {{#if @root.mobileCanEdit}}
+          <select name="system.attributes.{{key}}.base" data-dtype="Number" aria-label="{{attribute.label}}"
+            {{#if (lookup (lookup @root.actor.overrides.system.attributes key) "base")}}disabled{{/if}}>
+            {{selectOptions @root.FU.attributeDice selected=attribute.base localize=true}}
+          </select>
+        {{/if}}
+      </div>
+    {{/each}}
+  </div>
+
+  <div class="fu-mobile-defenses">
+    <div><span>{{localize 'FU.DefenseAbbr'}}</span><strong>{{system.derived.def.value}}</strong></div>
+    <div><span>{{localize 'FU.MagicDefenseAbbr'}}</span><strong>{{system.derived.mdef.value}}</strong></div>
+    <div><span>{{localize 'FU.InitiativeAbbr'}}</span><strong>{{system.derived.init.value}}</strong></div>
+  </div>
+
+  {{#if mobileCanEdit}}
+    <div class="fu-mobile-rolls">
+      <button type="button" class="fu-mobile-primary" data-action="roll" data-roll-type="attribute-check">
+        <i class="fa-solid fa-dice" aria-hidden="true"></i> {{localize 'FU.AttributeCheck'}}
+      </button>
+      <button type="button" data-action="roll" data-roll-type="roll-init">
+        <i class="fa-solid fa-stopwatch" aria-hidden="true"></i> {{localize 'FU.Initiative'}}
+      </button>
+    </div>
+
+    <details class="fu-mobile-panel" data-mobile-panel="checks" {{#if mobilePanels.checks}}open{{/if}}>
+      <summary>{{localize 'FUMobile.MoreChecks'}}</summary>
+      <div class="fu-mobile-actions">
+        {{#each mobileChecks as |check|}}
+          <button type="button" data-action="roll" data-roll-type="{{check.type}}">
+            <i class="fa-solid {{check.icon}}" aria-hidden="true"></i> {{localize check.label}}
+          </button>
+        {{/each}}
+      </div>
+    </details>
+  {{/if}}
+
+  <details class="fu-mobile-panel" data-mobile-panel="status" {{#if mobilePanels.status}}open{{/if}}>
+    <summary>
+      {{localize 'FUMobile.Conditions'}}
+      <span>{{localize 'FUMobile.ActiveConditions' count=mobileActiveConditions}}</span>
+    </summary>
+    <div class="fu-mobile-statuses">
+      {{#each statusEffectToggles as |status|}}
+        <button type="button" data-action="toggleStatusEffect" data-status-id="{{status.id}}"
+                aria-pressed="{{#if status.active}}true{{else}}false{{/if}}" data-tooltip="{{status.tooltip}}"
+                {{#if status.immune}}class="fu-mobile-immune"{{/if}}
+                {{#if (or (eq status.id "crisis") (not @root.mobileCanEdit))}}disabled{{/if}}>
+          <img src="{{status.img}}" alt=""> {{localize status.name}}
+        </button>
+      {{/each}}
+    </div>
+    <div class="fu-mobile-affinities">
+      {{#each system.affinities as |affinity key|}}
+        <button type="button" data-action="roll" data-roll-type="affinity-type" data-affinity="{{key}}"
+                data-tooltip="{{affinity.affTypeCurr}}" {{#unless @root.mobileCanEdit}}disabled{{/unless}}>
+          <i class="fu-icon--s {{pfuIconClass key}}" aria-hidden="true"></i>
+          <span>{{affinity.label}}</span> <strong>{{affinity.affTypeCurrAbbr}}</strong>
+        </button>
+      {{/each}}
+    </div>
+  </details>
+
+  {{#if mobileCanEdit}}
+    <details class="fu-mobile-panel" data-mobile-panel="tools" {{#if mobilePanels.tools}}open{{/if}}>
+      <summary>{{localize 'FUMobile.Tools'}}</summary>
+      <div class="fu-mobile-actions">
+        <button type="button" data-action="rest"><i class="fa-solid fa-moon" aria-hidden="true"></i> {{localize 'FU.Rest'}}</button>
+        <button type="button" data-action="mobileFullRest">{{localize 'FUMobile.FullRest'}}</button>
+        <button type="button" data-action="crisisHP">
+          {{localize 'FUMobile.SetCrisis' value=system.resources.hp.crisisScore}}
+        </button>
+        {{#if (gte system.resources.exp.value 10)}}
+          <button type="button" data-action="levelUp">{{localize 'FU.LevelUp'}}</button>
+        {{/if}}
+      </div>
+      <p class="fu-mobile-help">{{localize 'FUMobile.RestDescription'}}</p>
+      <div class="fu-mobile-edit-fields">
+        <label>{{localize 'FU.Pronouns'}}<input type="text" name="system.resources.pronouns.name" value="{{system.resources.pronouns.name}}"></label>
+        <label>{{localize 'FU.Level'}}<input type="number" inputmode="numeric" name="system.level.value" value="{{system.level.value}}"></label>
+        <label>{{localize 'FU.Exp'}}<input type="number" inputmode="numeric" name="system.resources.exp.value" value="{{system.resources.exp.value}}"></label>
+        <label>{{pfuGetSetting 'optionRenameCurrency'}}<input type="number" inputmode="numeric" name="system.resources.zenit.value" value="{{system.resources.zenit.value}}"></label>
+      </div>
+      <div class="fu-mobile-actions">
+        <button type="button" data-action="zenitTransfer" data-zenit-action="deposit">
+          {{localize 'FU.InventoryDepositZenit' currency=(pfuGetSetting 'optionRenameCurrency')}}
+        </button>
+        <button type="button" data-action="zenitTransfer" data-zenit-action="withdraw">
+          {{localize 'FU.InventoryWithdrawZenit' currency=(pfuGetSetting 'optionRenameCurrency')}}
+        </button>
+      </div>
+    </details>
+  {{/if}}
+</header>

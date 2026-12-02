@@ -1,0 +1,9 @@
+<nav class="fu-mobile-nav tabs" data-group="primary" aria-label="{{localize 'FUMobile.Sections'}}">
+  {{#each mobileTabs as |tab|}}
+    <button type="button" data-action="tab" data-group="{{tab.group}}" data-tab="{{tab.id}}"
+            class="{{tab.cssClass}}" {{#if (eq tab.cssClass "active")}}aria-current="true"{{/if}}>
+      {{#if tab.icon}}<i class="fa-solid {{tab.icon}}" aria-hidden="true"></i>{{/if}}
+      <span>{{localize tab.label}}</span>
+    </button>
+  {{/each}}
+</nav>

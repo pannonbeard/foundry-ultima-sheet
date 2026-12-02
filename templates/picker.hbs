@@ -1,0 +1,24 @@
+<div class="fu-mobile-picker-content">
+  {{#if choices}}
+    <label class="fu-mobile-picker-search">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" data-mobile-search placeholder="{{localize 'FUMobile.SearchOptions'}}"
+             aria-label="{{localize 'FUMobile.SearchOptions'}}">
+    </label>
+    <fieldset class="fu-mobile-picker-list" aria-label="{{localize 'FUMobile.AvailableOptions'}}">
+      {{#each choices as |choice|}}
+        <label data-mobile-choice>
+          <input type="radio" name="choice" value="{{choice.uuid}}">
+          {{#if choice.img}}<img src="{{choice.img}}" alt="">{{/if}}
+          <span>
+            <strong>{{choice.name}}</strong>
+            <small>{{#if choice.className}}{{choice.className}} · {{/if}}{{choice.source}}</small>
+          </span>
+        </label>
+      {{/each}}
+    </fieldset>
+    <p data-mobile-no-matches hidden>{{localize 'FUMobile.NoMatches'}}</p>
+  {{else}}
+    <p>{{emptyMessage}}</p>
+  {{/if}}
+</div>

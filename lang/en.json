@@ -1,0 +1,30 @@
+{
+  "FUMobile": {
+    "Sheet": "Fabula Ultima Mobile",
+    "Sections": "Character sheet sections",
+    "CharacterName": "Character name",
+    "EditPortrait": "Change portrait",
+    "Decrease": "Decrease {resource}",
+    "Increase": "Increase {resource}",
+    "SpendFabula": "Spend a Fabula Point",
+    "MoreChecks": "More checks",
+    "Conditions": "Status effects",
+    "ActiveConditions": "{count} active",
+    "Tools": "Rest, advancement & currency",
+    "FullRest": "Rest + replenish IP",
+    "RestDescription": "Rest restores HP and MP and clears status effects.",
+    "SetCrisis": "Set HP to Crisis threshold ({value})",
+    "UpdateFailed": "Could not update {resource}.",
+    "AddClass": "Add a class",
+    "AddSkill": "Add a class skill",
+    "SearchOptions": "Search available options",
+    "AvailableOptions": "Available options",
+    "WorldItems": "World items",
+    "CreateCustom": "Create custom",
+    "AddClassFirst": "Add a class to see its skills here.",
+    "NoChoices": "No new options are available from your accessible items and compendiums.",
+    "NoMatches": "No options match your search.",
+    "Unavailable": "That choice is no longer available for this character.",
+    "PickerFailed": "Could not load or add this class or skill."
+  }
+}
