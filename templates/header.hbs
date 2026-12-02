@@ -1,9 +1,9 @@
 <header class="fu-mobile-header">
   <div class="fu-mobile-hero">
     {{#if mobileCanEdit}}
-      <button class="fu-mobile-portrait" type="button" data-action="editImage" data-edit="img"
+      <button class="fu-mobile-portrait" type="button" data-action="mobileEditPortrait"
               aria-label="{{localize 'FUMobile.EditPortrait'}}">
-        <img class="profile-img" src="{{actor.img}}" alt="">
+        <img class="profile-img" src="{{actor.img}}" data-edit="img" alt="">
       </button>
     {{else}}
       <div class="fu-mobile-portrait"><img class="profile-img" src="{{actor.img}}" alt=""></div>

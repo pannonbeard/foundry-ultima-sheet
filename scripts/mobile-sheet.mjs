@@ -48,6 +48,7 @@ class FabulaMobileSheet extends FUStandardActorSheet {
     actions: {
       createItem: FabulaMobileSheet.#createItem,
       createClassFeature: FabulaMobileSheet.#createFeature,
+      mobileEditPortrait: FabulaMobileSheet.#editPortrait,
       mobileAdjustResource: FabulaMobileSheet.#adjustResource,
       mobileFullRest: FabulaMobileSheet.#fullRest,
     },
@@ -177,6 +178,13 @@ class FabulaMobileSheet extends FUStandardActorSheet {
     } finally {
       this.#pickerOpen = false;
     }
+  }
+
+  static #editPortrait(event, target) {
+    if (!this.isEditable) return;
+    // Foundry's image action reads and updates the image element's src.
+    const image = target.querySelector('img[data-edit="img"]');
+    if (image) return this.options.actions.editImage.call(this, event, image);
   }
 
   static #adjustResource(_event, target) {
