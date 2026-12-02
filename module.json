@@ -23,5 +23,8 @@
   "styles": ["styles/mobile-sheet.css"],
   "languages": [
     {"lang": "en", "name": "English", "path": "lang/en.json"}
-  ]
+  ],
+  "url": "https://github.com/pannonbeard/foundry-ultima-sheet",
+  "manifest": "https://github.com/pannonbeard/foundry-ultima-sheet/raw/refs/heads/main/module.json",
+  "download": "https://github.com/pannonbeard/foundry-ultima-sheet/archive/refs/heads/main.zip"
 }
