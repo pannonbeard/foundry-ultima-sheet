@@ -1,6 +1,6 @@
 import { FUStandardActorSheet } from "../../../systems/projectfu/module/sheets/actor-standard-sheet.mjs";
 
-import { addClassItem, chooseClassItem } from "./class-picker.mjs";
+import { addItem, chooseItem } from "./class-picker.mjs";
 
 const MODULE_ID = "fabula-mobile-sheet";
 const RESOURCES = [
@@ -14,6 +14,17 @@ const CHECKS = [
   { type: "group-check", label: "FU.GroupRollCheck", icon: "fa-users" },
   { type: "opposed-check", label: "FU.OpposedCheck", icon: "fa-arrows-left-right" },
 ];
+const ITEM_TITLES = {
+  class: "AddClass",
+  skill: "AddSkill",
+  classFeature: "AddFeature",
+  optionalFeature: "AddFeature",
+  miscAbility: "AddAbility",
+  project: "AddProject",
+  rule: "AddRule",
+};
+const FEATURE_TYPES = ["classFeature", "optionalFeature", "miscAbility", "project"];
+
 const TAB_ICONS = {
   stats: "fa-grip",
   classes: "fa-book-open",
@@ -36,6 +47,7 @@ class FabulaMobileSheet extends FUStandardActorSheet {
     position: { width: 740, height: 820 },
     actions: {
       createItem: FabulaMobileSheet.#createItem,
+      createClassFeature: FabulaMobileSheet.#createFeature,
       mobileAdjustResource: FabulaMobileSheet.#adjustResource,
       mobileFullRest: FabulaMobileSheet.#fullRest,
     },
@@ -93,6 +105,19 @@ class FabulaMobileSheet extends FUStandardActorSheet {
         else this.#openPanels.delete(panel);
       }, { capture: true });
     }
+    if (partId === "stats") {
+      const body = element.querySelector(".body-section");
+      const grid = body?.querySelector(".action-container");
+      const actions = grid?.closest("fieldset");
+      if (actions) {
+        actions.classList.add("fu-mobile-overview-actions");
+        body.before(actions);
+        if (grid.childElementCount > 8) {
+          const equipment = grid.querySelector('[data-type="equipment"]');
+          if (equipment) grid.after(equipment);
+        }
+      }
+    }
     for (const table of element.querySelectorAll(".fu-table")) {
       const labels = new Map();
       for (const cell of table.querySelectorAll(":scope > .fu-table__header > [data-column]")) {
@@ -120,19 +145,32 @@ class FabulaMobileSheet extends FUStandardActorSheet {
     return result;
   }
 
-  static async #createItem(event, target) {
+  static #createItem(event, target) {
     if (!this.isEditable) return;
     // Older ProjectFU versions define the native action directly on the standard sheet.
     const nativeHandler = FUStandardActorSheet.DEFAULT_OPTIONS.actions.createItem ?? this._onCreateItem;
-    const { type } = target.dataset;
-    if (type !== "class" && type !== "skill") return nativeHandler.call(this, event, target);
-    if (this.#pickerOpen) return;
+    const createCustom = () => nativeHandler.call(this, event, target);
+    const { type, subType: subtype } = target.dataset;
+    const title = ITEM_TITLES[type];
+    const inFeaturesTab = target.closest?.('[data-tab="features"]');
+    if (!title || (type !== "class" && type !== "skill" && !inFeaturesTab)) return createCustom();
+    return this.#openPicker({ types: [type], subtype, title }, createCustom);
+  }
+
+  static #createFeature(event, target) {
+    const nativeHandler = FUStandardActorSheet.DEFAULT_OPTIONS.actions.createClassFeature;
+    return this.#openPicker({ types: FEATURE_TYPES, title: "AddFeature" },
+      () => nativeHandler.call(this, event, target));
+  }
+
+  async #openPicker(scope, createCustom) {
+    if (!this.isEditable || this.#pickerOpen) return;
     this.#pickerOpen = true;
     try {
-      const choice = await chooseClassItem(this.actor, type);
+      const choice = await chooseItem(this.actor, scope);
       if (!this.isEditable || !choice || choice === "cancel") return;
-      if (choice === "custom") return await nativeHandler.call(this, event, target);
-      await addClassItem(this.actor, type, choice);
+      if (choice === "custom") return await createCustom();
+      await addItem(this.actor, scope, choice);
     } catch (error) {
       console.error(MODULE_ID, error);
       ui.notifications.error("FUMobile.PickerFailed", { localize: true });

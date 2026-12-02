@@ -15,31 +15,70 @@ function classNames(actor) {
   return names;
 }
 
-function matchingClasses(item, classes) {
-  const references = item.system?.class?.value?.split(",") ?? [];
+function classReferences(item) {
+  const explicit = item.system?.class?.value;
+  if (explicit) return explicit.split(",");
+  if (item.type !== "classFeature" && item.type !== "optionalFeature") return [];
+
+  // ProjectFU indexes the class from either its legacy or current feature subtype.
+  const subtype = featureSubtype(item);
+  const { metadata } = CompendiumIndex.instance.patchEntryData({
+    type: item.type,
+    system: { featureType: subtype, data: { type: subtype } },
+  });
+  return (metadata.class ?? item.metadata?.class)?.split(",") ?? [];
+}
+
+function matchingClasses(references, classes) {
   const names = references.map((name) => classes.get(game.projectfu.util.slugify(name)));
   return [...new Set(names.filter(Boolean))];
 }
 
-function isAvailable(item, actor, type, classes) {
-  if (item.type !== type) return false;
-  if ((actor.itemTypes[type] ?? []).some((owned) => itemKey(owned) === itemKey(item))) return false;
-  return type === "class" || matchingClasses(item, classes).length > 0;
+function featureSubtype(item) {
+  return item.system?.featureType ?? item.system?.optionalType ?? item.system?.data?.type;
 }
 
-async function getChoices(actor, type, classes) {
-  const compendium = await CompendiumIndex.instance.getItemsOfType(type);
-  const items = [
-    ...game.items.filter((item) => item.type === type && item.visible),
-    ...compendium.filter((item) => game.packs.get(item.pack)?.visible),
-  ];
-  return items.filter((item) => isAvailable(item, actor, type, classes)).map((item) => ({
-    uuid: item.uuid ?? game.packs.get(item.pack).getUuid(item._id),
+function isAvailable(item, actor, { types, subtype }, classes) {
+  if (!types.includes(item.type) || (subtype && subtype !== featureSubtype(item))) return false;
+  if ((actor.itemTypes[item.type] ?? []).some((owned) => itemKey(owned) === itemKey(item))) return false;
+
+  const references = classReferences(item);
+  return (item.type !== "skill" && !references.length) || matchingClasses(references, classes).length > 0;
+}
+
+async function getChoices(actor, scope, classes) {
+  const indexed = await CompendiumIndex.instance.getItems();
+  const compendium = scope.types.flatMap((type) => indexed[type] ?? []);
+  const visibleEntries = compendium.filter((item) => game.packs.get(item.pack)?.visible);
+  const featurePacks = new Set(visibleEntries
+    .filter(({ type }) => type === "classFeature" || type === "optionalFeature")
+    .map(({ pack }) => pack));
+  const featureIndexes = new Map(await Promise.all([...featurePacks].map(async (key) => [
+    key,
+    await game.packs.get(key).getIndex({
+      fields: ["system.featureType", "system.optionalType", "system.data.type", "system.class.value", "system.fuid"],
+    }),
+  ])));
+  const sources = visibleEntries.map((entry) => {
+    const pack = game.packs.get(entry.pack);
+    const uuid = entry.uuid ?? pack.getUuid(entry._id);
+    const item = featureIndexes.get(entry.pack)?.get(entry._id) ?? entry;
+    return { item, uuid, source: pack.title };
+  });
+  for (const item of game.items.filter((item) => scope.types.includes(item.type) && item.visible)) {
+    sources.push({ item, uuid: item.uuid, source: game.i18n.localize("FUMobile.WorldItems") });
+  }
+
+  return sources.filter(({ item }) => item && isAvailable(item, actor, scope, classes)).map(({ item, uuid, source }) => ({
+    uuid,
     name: item.name,
     img: item.img,
-    className: type === "skill" ? matchingClasses(item, classes).join(", ") : "",
-    source: item.pack ? game.packs.get(item.pack).title : game.i18n.localize("FUMobile.WorldItems"),
-  })).sort((a, b) => a.name.localeCompare(b.name) || a.source.localeCompare(b.source));
+    details: [
+      ...matchingClasses(classReferences(item), classes),
+      scope.types.length > 1 ? game.i18n.localize(CONFIG.Item.typeLabels[item.type]) : "",
+      source,
+    ].filter(Boolean).join(" · "),
+  })).sort((a, b) => a.name.localeCompare(b.name) || a.details.localeCompare(b.details));
 }
 
 function attachSearch(_event, dialog) {
@@ -70,10 +109,10 @@ function attachSearch(_event, dialog) {
   if (add) add.disabled = true;
 }
 
-export async function chooseClassItem(actor, type) {
+export async function chooseItem(actor, scope) {
   const classes = classNames(actor);
-  const needsClass = type === "skill" && !classes.size;
-  const choices = needsClass ? [] : await getChoices(actor, type, classes);
+  const needsClass = scope.types[0] === "skill" && !classes.size;
+  const choices = needsClass ? [] : await getChoices(actor, scope, classes);
   const localize = (key) => game.i18n.localize(`FUMobile.${key}`);
   const buttons = [
     { action: "custom", label: localize("CreateCustom") },
@@ -90,7 +129,7 @@ export async function chooseClassItem(actor, type) {
 
   return foundry.applications.api.DialogV2.wait({
     classes: ["fu-mobile-picker"],
-    window: { title: localize(type === "class" ? "AddClass" : "AddSkill") },
+    window: { title: localize(scope.title) },
     position: { width: 490 },
     modal: true,
     rejectClose: false,
@@ -103,9 +142,9 @@ export async function chooseClassItem(actor, type) {
   });
 }
 
-export async function addClassItem(actor, type, uuid) {
+export async function addItem(actor, scope, uuid) {
   const item = await foundry.utils.fromUuid(uuid);
-  if (!item || !isAvailable(item, actor, type, classNames(actor))) {
+  if (!item || !isAvailable(item, actor, scope, classNames(actor))) {
     ui.notifications.warn("FUMobile.Unavailable", { localize: true });
     return;
   }

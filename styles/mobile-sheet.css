@@ -465,11 +465,37 @@
 }
 
 .fabula-mobile-sheet .window-content > .tab .header-item-controls a,
-.fabula-mobile-sheet .window-content > .tab .action-container .action-style {
+.fabula-mobile-sheet .window-content > .tab .fu-mobile-overview-actions .action-style,
+.fabula-mobile-sheet .window-content > .tab[data-tab="features"] [data-action="createClassFeature"] {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.fabula-mobile-sheet .fu-mobile-overview-actions {
+  min-width: 0;
+  margin-inline: 0;
+}
+
+.fabula-mobile-sheet .fu-mobile-overview-actions .action-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+}
+
+.fabula-mobile-sheet .fu-mobile-overview-actions .action-style {
+  min-width: 0;
+  padding-inline: 3px;
+  gap: 3px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.fabula-mobile-sheet .fu-mobile-overview-actions > .action-style {
+  margin-top: 4px;
 }
 
 .fu-mobile-picker {
@@ -671,6 +697,14 @@
   .fabula-mobile-sheet .window-content > .tab .fu-table__row-expand,
   .fabula-mobile-sheet .window-content > .tab .fu-table__row-expand-content {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px), (hover: none) and (pointer: coarse) {
+  .fabula-mobile-sheet.projectfu > .window-content {
+    /* Mobile Enhancements overlays a 25px toolbar at the bottom of the viewport. */
+    padding-bottom: calc(14px + 25px);
+    scroll-padding-bottom: 25px;
   }
 }
 

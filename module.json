@@ -2,7 +2,7 @@
   "id": "fabula-mobile-sheet",
   "title": "Fabula Ultima Mobile Character Sheet",
   "description": "An alternate, touch-first player character sheet for the ProjectFU system.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "compatibility": {
     "minimum": "13",
     "maximum": "14"
